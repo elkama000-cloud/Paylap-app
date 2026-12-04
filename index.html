@@ -89,7 +89,55 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+
+    .intro-liste {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--texte);
+    }
+
+    .intro-liste li {
+      padding: 8px 10px;
+      background: #FFFDF7;
+      border-left: 3px solid var(--or);
+      border-radius: 6px;
+    }
+
+    .atouts-grille {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+
+    .atout-box {
+      padding: 10px;
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      background: #FFFDF7;
+    }
+
+    .atout-box strong {
+      color: var(--bleu-fonce);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .halal-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #F0FDF4;
+      border: 1px solid #86EFAC;
+      color: var(--vert);
+      font-size: 0.85rem;
+      font-weight: 600;
     }
 
     .produit-ligne {
@@ -283,6 +331,7 @@
       font-weight: 600;
       text-align: center;
       min-height: 20px;
+      word-break: break-word;
     }
 
     .msg-erreur {
@@ -318,11 +367,51 @@
 <body>
   <header>
     <h1>TOP-LAPIN • PayLap</h1>
-    <p>Viande de lapin fraîche &amp; préparée — Grand Abidjan</p>
-    <span class="badge-horaire">Livraisons : 08h00 – 19h00</span>
+    <p>Viande de lapin fraîche ou fumée/dorée, 100 % locale — Abidjan &amp; environs</p>
+    <span class="badge-horaire">Livraisons : Mar, Mer, Ven &amp; Sam • 08h00 – 19h00</span>
   </header>
 
   <main class="container">
+    <section class="carte">
+      <div class="carte-titre">
+        <span>Pourquoi choisir TOP-LAPIN ?</span>
+      </div>
+      <ul class="intro-liste">
+        <li>
+          Envie de changer de menus (poulet, poisson) pour vos repas en famille ? Vivez une nouvelle expérience avec <strong>TOP-LAPIN</strong> : viande de lapin fraîche ou fumée, 100 % locale et prête à cuire.
+        </li>
+        <li>
+          Élevés localement, abattus à la commande dans des conditions d'hygiène strictes et livrés directement chez vous partout à <strong>Abidjan</strong> et ses environs : <strong>Songon, Anyama, Bingerville, Grand-Bassam</strong>.
+        </li>
+        <li>
+          Viande tendre, légère et très pauvre en cholestérol, idéale pour vos kédjénous, soupes ou grillades du week-end.
+        </li>
+      </ul>
+
+      <div class="atouts-grille">
+        <div class="atout-box">
+          <strong>Fraîcheur garantie</strong>
+          Abattu la veille et conservé entre 0 °C et +4 °C.
+        </div>
+        <div class="atout-box">
+          <strong>Hygiène</strong>
+          Nettoyé et conditionné sous vide en atelier propre.
+        </div>
+        <div class="atout-box">
+          <strong>Livraison</strong>
+          Rapide et sécurisée les mardi, mercredi, vendredi et samedi (8h00 – 19h00 ; commande conseillée 24 h / 12 h la veille).
+        </div>
+        <div class="atout-box">
+          <strong>Prêt à cuisiner</strong>
+          Plus besoin de vous fatiguer au marché.
+        </div>
+      </div>
+
+      <div class="halal-note">
+        HALAL : L'abattage de nos lapins suit un rite islamique permettant à toute personne de le consommer en toute confiance.
+      </div>
+    </section>
+
     <section class="carte">
       <div class="carte-titre">
         <span>1. Choisir vos produits</span>
@@ -374,6 +463,8 @@
               Treichville à Port-Bouët — Marcory, Koumassi, Gonzagueville, Vridi (2 000 FCFA)
             </option>
             <option value="Anyama">Anyama (2 000 FCFA)</option>
+            <option value="Bingerville">Bingerville (2 500 FCFA)</option>
+            <option value="Grand-Bassam">Grand-Bassam (3 000 FCFA)</option>
           </select>
         </div>
 
@@ -415,7 +506,7 @@
             <span id="recap-total">0 FCFA</span>
           </div>
           <p class="conditions">
-            Annulation possible uniquement avant le départ pour la livraison (statut en attente). En cas de retour après livraison, une retenue de 4,5 % est appliquée au total général (frais de livraison inclus) pour pertes de temps (préparation &amp; livraison).
+            Conseil : passez commande 24 h à l'avance (ou 12 h la veille) pour garantir la disponibilité. Livraisons mardi, mercredi, vendredi et samedi de 8h00 à 19h00. Annulation possible uniquement avant le départ pour la livraison (statut en attente). En cas de retour après livraison, une retenue de 4,5 % est appliquée au total général (frais de livraison inclus) pour pertes de temps (préparation &amp; livraison).
           </p>
         </div>
 
@@ -448,7 +539,9 @@
       "Songon Kassemblé": 1800,
       "Cocody": 2000,
       "Treichville à Port-Bouët (Marcory, Koumassi, Gonzagueville, Vridi)": 2000,
-      "Anyama": 2000
+      "Anyama": 2000,
+      "Bingerville": 2500,
+      "Grand-Bassam": 3000
     };
 
     const LIENS_PAIEMENT = {
@@ -456,7 +549,6 @@
       "Orange Money": "https://www.orange.ci"
     };
 
-    // Identifiants de produits indisponibles à lister ici si besoin (automatiquement barrés et bloqués)
     const PRODUITS_INDISPONIBLES = new Set([]);
 
     const quantites = {};
@@ -690,3 +782,55 @@
         const texteBrut = await res.text();
         let data = null;
         try {
+          data = texteBrut ? JSON.parse(texteBrut) : null;
+        } catch (_) {
+          throw new Error(`Réponse non JSON (${res.status}) : ${texteBrut.slice(0, 140)}`);
+        }
+
+        if (!res.ok || !data || data.ok === false) {
+          throw new Error((data && data.error) || `Erreur serveur (${res.status})`);
+        }
+
+        const totalPaye =
+          data.commande && typeof data.commande.total_general === "number"
+            ? data.commande.total_general
+            : totaux.totalGeneral;
+
+        msgEl.className = "msg-succes";
+        msgEl.textContent = "Commande enregistrée avec succès.";
+
+        if (LIENS_PAIEMENT[modePaiement]) {
+          paiementBox.style.display = "block";
+          paiementTexte.textContent = `Total net à payer via ${modePaiement} : ${formaterFcfa(totalPaye)}`;
+          lienPaiement.href = LIENS_PAIEMENT[modePaiement];
+          lienPaiement.textContent = `Ouvrir ${modePaiement}`;
+        } else {
+          paiementBox.style.display = "block";
+          paiementTexte.textContent = `Règlement prévu en espèces à la livraison : ${formaterFcfa(totalPaye)}`;
+          lienPaiement.style.display = "none";
+        }
+      } catch (err) {
+        msgEl.className = "msg-erreur";
+        msgEl.textContent =
+          err && err.name === "TypeError"
+            ? "Erreur réseau : impossible de joindre /.netlify/functions/creer-commande."
+            : (err && err.message) || "Erreur lors de l'enregistrement de la commande.";
+      } finally {
+        btnValider.disabled = false;
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    try {
+      rendreCatalogue();
+    } catch (err) {
+      listeEl.innerHTML = `<p style="color:#B91C1C;font-weight:600;">Erreur d'affichage du catalogue : ${err.message}</p>`;
+    }
+  </script>
+</body>
+</html>
