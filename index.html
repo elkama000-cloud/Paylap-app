@@ -3,20 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TOP-LAPIN — Commande en ligne PayLap</title>
-  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0B2D6B" />
+  <title>PayLap — TOP-LAPIN | Commande en ligne</title>
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --jaune: #DCA81E;
-      --jaune-clair: #FDF9EC;
-      --jaune-bordure: #EED99A;
+      --or: #DCA81E;
+      --creme: #FDF9EC;
       --bleu: #0B2D6B;
       --bleu-fonce: #071E49;
-      --blanc: #FFFFFF;
-      --texte: #111827;
-      --gris: #6B7280;
-      --bordure: #E5E7EB;
       --vert: #15803D;
+      --blanc: #FFFFFF;
+      --bordure: #E5DEC9;
+      --texte: #0F172A;
+      --muted: #475569;
+      --rouge: #B91C1C;
     }
 
     * {
@@ -27,206 +28,165 @@
 
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--jaune-clair);
+      background-color: var(--creme);
       color: var(--texte);
-      padding-bottom: 48px;
       line-height: 1.45;
+      padding-bottom: 40px;
     }
 
     header {
-      background: var(--bleu);
+      background: linear-gradient(135deg, var(--bleu-fonce), var(--bleu));
       color: var(--blanc);
-      border-bottom: 5px solid var(--jaune);
-      padding: 16px;
+      padding: 18px 16px;
+      border-bottom: 4px solid var(--or);
       text-align: center;
     }
 
     header h1 {
-      color: var(--jaune);
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       letter-spacing: 0.4px;
+      color: var(--or);
     }
 
     header p {
-      font-size: 0.88rem;
-      color: #E5E7EB;
+      font-size: 0.9rem;
+      color: #F8FAFC;
       margin-top: 4px;
     }
 
-    .conteneur {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 16px;
+    .badge-horaire {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(220, 168, 30, 0.16);
+      border: 1px solid var(--or);
+      color: #FDE68A;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    .bandeau-promo {
-      background: var(--jaune);
-      color: var(--bleu-fonce);
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 10px 14px;
-      border-radius: 10px;
-      text-align: center;
-      margin-bottom: 14px;
+    .container {
+      max-width: 680px;
+      margin: 16px auto;
+      padding: 0 14px;
     }
 
-    .grille-catalogue {
-      display: grid;
-      gap: 14px;
-    }
-
-    .carte-produit {
+    .carte {
       background: var(--blanc);
       border: 1px solid var(--bordure);
       border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 14px rgba(7, 30, 73, 0.06);
     }
 
-    .carte-produit-haut {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 10px;
-    }
-
-    .cadre-photo-produit {
-      width: 90px;
-      height: 90px;
-      padding: 4px;
-      border-radius: 12px;
-      background: var(--jaune-clair);
-      border: 2px solid var(--jaune);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .cadre-photo-produit img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 8px;
-      display: block;
-    }
-
-    .carte-produit-infos {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .carte-produit-titre {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--texte);
-      margin-bottom: 3px;
-    }
-
-    .carte-produit-sous-titre {
-      font-size: 0.82rem;
-      color: var(--gris);
-      margin-bottom: 6px;
-    }
-
-    .carte-produit-prix {
+    .carte-titre {
       font-size: 1.05rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--bleu-fonce);
-    }
-
-    .option-decoupe-bandeau {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--jaune-clair);
-      border: 1px solid var(--jaune-bordure);
-      border-radius: 8px;
-      padding: 9px 12px;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--texte);
       margin-bottom: 12px;
-      cursor: pointer;
-    }
-
-    .option-decoupe-bandeau input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
-      accent-color: var(--jaune);
-    }
-
-    .compteur-quantite {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
-    .btn-qte {
-      width: 42px;
-      height: 38px;
-      border: none;
-      border-radius: 8px;
-      background: var(--jaune);
-      color: var(--bleu-fonce);
-      font-size: 1.25rem;
-      font-weight: 800;
-      cursor: pointer;
+    .produit-ligne {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--bordure);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      background: #FFFDF7;
     }
 
-    .valeur-qte {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--texte);
+    .produit-ligne.indisponible {
+      opacity: 0.65;
+      background: #F8FAFC;
     }
 
-    /* Produit indisponible : barré et bloqué */
-    .carte-produit.indisponible {
-      opacity: 0.55;
-      background: #F3F4F6;
-      pointer-events: none;
-    }
-
-    .carte-produit.indisponible .cadre-photo-produit {
-      border-color: #9CA3AF;
-      background: #E5E7EB;
-    }
-
-    .carte-produit.indisponible .cadre-photo-produit img {
-      filter: grayscale(100%);
-    }
-
-    .carte-produit.indisponible .carte-produit-titre,
-    .carte-produit.indisponible .carte-produit-prix {
+    .produit-ligne.indisponible .produit-nom {
       text-decoration: line-through;
-      color: var(--gris);
+      color: #64748B;
     }
 
-    .badge-indisponible {
-      display: inline-block;
-      font-size: 0.72rem;
+    .produit-haut {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .produit-nom {
+      font-weight: 700;
+      color: var(--bleu-fonce);
+      font-size: 0.96rem;
+    }
+
+    .produit-prix {
+      font-weight: 700;
+      color: var(--vert);
+      white-space: nowrap;
+      font-size: 0.94rem;
+    }
+
+    .badge-rupture {
+      background: #FEE2E2;
+      color: var(--rouge);
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
-      background: #FEE2E2;
-      color: #991B1B;
-      margin-left: 6px;
     }
 
-    .carte-formulaire {
+    .produit-bas {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+    }
+
+    .qte-controle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-qte {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--bleu);
       background: var(--blanc);
-      border: 1px solid var(--bordure);
-      border-radius: 14px;
-      padding: 16px;
-      margin-top: 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      color: var(--bleu-fonce);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
     }
 
-    .carte-formulaire h2 {
-      font-size: 1.05rem;
+    .btn-qte:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .qte-val {
+      min-width: 22px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .decoupe-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       color: var(--bleu-fonce);
-      margin-bottom: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .champ {
@@ -237,115 +197,175 @@
       display: block;
       font-size: 0.88rem;
       font-weight: 600;
+      color: var(--bleu-fonce);
       margin-bottom: 5px;
-      color: var(--texte);
     }
 
     .champ input,
     .champ select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #D1D5DB;
-      border-radius: 8px;
+      padding: 11px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
       font-size: 0.95rem;
       background: var(--blanc);
       color: var(--texte);
     }
 
-    .recap-box {
-      background: var(--jaune-clair);
-      border: 1px solid var(--jaune-bordure);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 12px;
-      margin-bottom: 14px;
+    .champ input:focus,
+    .champ select:focus {
+      outline: none;
+      border-color: var(--bleu);
+      box-shadow: 0 0 0 2px rgba(11, 45, 107, 0.14);
+    }
+
+    .recap {
+      background: #FFFBEB;
+      border: 1px solid #F3D578;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 8px;
     }
 
     .recap-ligne {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       font-size: 0.9rem;
       margin-bottom: 6px;
+    }
+
+    .recap-ligne.remise {
+      color: var(--vert);
+      font-weight: 600;
     }
 
     .recap-total {
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       font-size: 1.08rem;
       font-weight: 800;
       color: var(--bleu-fonce);
-      border-top: 1px solid var(--jaune-bordure);
+      border-top: 1px dashed #D4B452;
       padding-top: 8px;
       margin-top: 6px;
     }
 
-    .conditions-texte {
-      font-size: 0.78rem;
-      color: var(--gris);
-      margin-top: 8px;
+    .conditions {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     .btn-valider {
       width: 100%;
-      padding: 14px;
+      margin-top: 14px;
+      padding: 14px 16px;
       border: none;
-      border-radius: 10px;
-      background: var(--jaune);
+      border-radius: 12px;
+      background: var(--or);
       color: var(--bleu-fonce);
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(220, 168, 30, 0.35);
     }
 
     .btn-valider:disabled {
-      opacity: 0.65;
+      opacity: 0.6;
       cursor: not-allowed;
     }
 
-    #message-statut {
-      margin-top: 12px;
-      font-size: 0.9rem;
+    #message-retour {
+      margin-top: 10px;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--bleu-fonce);
       text-align: center;
+      min-height: 20px;
+    }
+
+    .msg-erreur {
+      color: var(--rouge);
+    }
+
+    .msg-succes {
+      color: var(--vert);
+    }
+
+    .paiement-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #F0FDF4;
+      border: 1px solid #86EFAC;
+      text-align: center;
+    }
+
+    .lien-paiement {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: var(--vert);
+      color: var(--blanc);
+      font-weight: 700;
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>TOP-LAPIN</h1>
-    <p>Commande en ligne • Livraison 8h00 – 19h00 • Tél. : 0767906905</p>
+    <h1>TOP-LAPIN • PayLap</h1>
+    <p>Viande de lapin fraîche &amp; préparée — Grand Abidjan</p>
+    <span class="badge-horaire">Livraisons : 08h00 – 19h00</span>
   </header>
 
-  <main class="conteneur">
-    <div class="bandeau-promo">
-      -3 % sur précommande Mobile Money avant livraison • -10 % sur les frais de livraison si commande &gt; 10 000 FCFA
-    </div>
+  <main class="container">
+    <section class="carte">
+      <div class="carte-titre">
+        <span>1. Choisir vos produits</span>
+        <span>Découpe : +200 FCFA / unité</span>
+      </div>
+      <div id="catalogue-liste"></div>
+    </section>
 
-    <form id="form-commande">
-      <div id="grille-catalogue" class="grille-catalogue"></div>
+    <section class="carte">
+      <div class="carte-titre">
+        <span>2. Coordonnées, livraison &amp; paiement</span>
+      </div>
 
-      <section class="carte-formulaire">
-        <h2>Coordonnées &amp; Livraison (8h00 – 19h00)</h2>
-
+      <form id="formulaire-commande">
         <div class="champ">
           <label for="client-nom">Nom ou prénom</label>
-          <input type="text" id="client-nom" placeholder="Votre nom" />
+          <input type="text" id="client-nom" name="client_nom" placeholder="Ex. Koné Moussa" />
         </div>
 
         <div class="champ">
-          <label for="tel-principal">Numéro mobile obligatoire pour la livraison *</label>
-          <input type="tel" id="tel-principal" placeholder="Ex. : 07 00 00 00 00" required />
+          <label for="tel-principal">Numéro mobile principal *</label>
+          <input
+            type="tel"
+            id="tel-principal"
+            name="tel_principal"
+            placeholder="Ex. 0700000000"
+            required
+          />
         </div>
 
         <div class="champ">
           <label for="tel-secondaire">Second numéro mobile (facultatif)</label>
-          <input type="tel" id="tel-secondaire" placeholder="Optionnel" />
+          <input
+            type="tel"
+            id="tel-secondaire"
+            name="tel_secondaire"
+            placeholder="Ex. 0500000000"
+          />
         </div>
 
         <div class="champ">
-          <label for="zone-livraison">Zone de livraison</label>
-          <select id="zone-livraison">
+          <label for="zone-livraison">Zone de livraison *</label>
+          <select id="zone-livraison" name="zone" required>
             <option value="Yopougon">Yopougon (1 500 FCFA)</option>
             <option value="Songon">Songon (1 500 FCFA)</option>
             <option value="Songon Kassemblé">Songon Kassemblé (1 800 FCFA)</option>
@@ -359,55 +379,68 @@
 
         <div class="champ">
           <label for="adresse-livraison">Adresse exacte de livraison *</label>
-          <input type="text" id="adresse-livraison" placeholder="Quartier, repère, rue ou porte" required />
+          <input
+            type="text"
+            id="adresse-livraison"
+            name="adresse"
+            placeholder="Quartier, rue, repère précis"
+            required
+          />
         </div>
 
         <div class="champ">
-          <label for="mode-paiement">Mode de paiement</label>
-          <select id="mode-paiement">
+          <label for="mode-paiement">Mode de paiement *</label>
+          <select id="mode-paiement" name="modePaiement" required>
             <option value="Wave">Wave (-3 % précommande avant livraison)</option>
             <option value="Orange Money">Orange Money (-3 % précommande avant livraison)</option>
             <option value="Espèces à la livraison">Espèces à la livraison (sans remise -3 %)</option>
           </select>
         </div>
 
-        <div class="recap-box">
+        <div class="recap">
           <div class="recap-ligne">
             <span>Produits + découpe (200 FCFA/unité)</span>
-            <strong id="recap-produits">0 FCFA</strong>
+            <span id="recap-produits">0 FCFA</span>
           </div>
-          <div class="recap-ligne">
+          <div class="recap-ligne remise" id="ligne-remise-mm">
             <span>Remise précommande Mobile Money (-3 %)</span>
-            <strong id="recap-remise-mm">0 FCFA</strong>
+            <span id="recap-remise-mm">0 FCFA</span>
           </div>
           <div class="recap-ligne">
             <span>Frais de livraison nets (-10 % si &gt; 10 000 FCFA)</span>
-            <strong id="recap-livraison">0 FCFA</strong>
+            <span id="recap-livraison">1 500 FCFA</span>
           </div>
           <div class="recap-total">
             <span>Total net à payer</span>
             <span id="recap-total">0 FCFA</span>
           </div>
-          <p class="conditions-texte">
-            Annulation possible uniquement avant le départ pour la livraison. En cas de retour après livraison, une retenue de 4,5 % est appliquée au total général (frais de livraison inclus) pour pertes de temps (préparation &amp; livraison).
+          <p class="conditions">
+            Annulation possible uniquement avant le départ pour la livraison (statut en attente). En cas de retour après livraison, une retenue de 4,5 % est appliquée au total général (frais de livraison inclus) pour pertes de temps (préparation &amp; livraison).
           </p>
         </div>
 
         <button type="submit" id="btn-valider" class="btn-valider">Valider ma commande</button>
-        <p id="message-statut"></p>
-      </section>
-    </form>
+        <div id="message-retour" role="status" aria-live="polite"></div>
+
+        <div id="paiement-box" class="paiement-box">
+          <div id="paiement-texte"></div>
+          <a id="lien-paiement" class="lien-paiement" href="#" target="_blank" rel="noopener noreferrer">
+            Continuer vers le paiement
+          </a>
+        </div>
+      </form>
+    </section>
   </main>
 
   <script>
     const PRODUITS = [
-      { id: "entier-1-5kg", nom: "Lapin entier 1,5 kg (Dépouillé)", detail: "Frais • Format standard", prix: 7000, photo: "images/lapin-entier-depouille.jpg", disponible: true },
-      { id: "entier-1-8kg", nom: "Lapin entier 1,8 kg (Dépouillé)", detail: "Frais • Format moyen", prix: 8000, photo: "images/lapin-entier-depouille.jpg", disponible: true },
-      { id: "entier-2-5kg-depouille", nom: "Lapin entier 2,5 kg (Dépouillé)", detail: "Frais • Grand format", prix: 10000, photo: "images/lapin-entier-depouille.jpg", disponible: true },
-      { id: "entier-2-5kg-fume", nom: "Lapin entier 2,5 kg (Fumé / Doré)", detail: "Fumé / Doré • Grand format", prix: 10000, photo: "images/lapin-entier-fume.jpg", disponible: true },
-      { id: "demi-1-8kg", nom: "1/2 Lapin (Dépouillé)", detail: "Frais • Format 1,8 kg", prix: 4500, photo: "images/demi-lapin-depouille.jpg", disponible: true },
-      { id: "demi-2-5kg-fume", nom: "1/2 Lapin (Fumé / Doré)", detail: "Fumé / Doré • Format 2,5 kg", prix: 5000, photo: "images/demi-lapin-fume.jpg", disponible: true },
-      { id: "cuisses-4", nom: "4 Cuisses de lapin", detail: "Fraîches • Prêtes à cuisiner", prix: 4500, photo: "images/cuisses-lapin.jpg", disponible: true }
+      { id: "entier-1-5kg", nom: "Lapin entier 1,5 kg", prix: 7000 },
+      { id: "entier-1-8kg", nom: "Lapin entier 1,8 kg", prix: 8000 },
+      { id: "entier-2-5kg-depouille", nom: "Lapin entier 2,5 kg dépouillé", prix: 10000 },
+      { id: "entier-2-5kg-fume", nom: "Lapin entier 2,5 kg fumé", prix: 10000 },
+      { id: "demi-1-8kg", nom: "Demi-lapin 1,8 kg", prix: 4500 },
+      { id: "demi-2-5kg-fume", nom: "Demi-lapin 2,5 kg fumé", prix: 5000 },
+      { id: "cuisses-4", nom: "4 cuisses de lapin", prix: 4500 }
     ];
 
     const TARIFS_ZONES = {
@@ -420,199 +453,236 @@
     };
 
     const LIENS_PAIEMENT = {
-      "Wave": "https://pay.wave.com/m/M_ci_bwUaQpBpNvMu/c/ci/",
-      "Orange Money": "https://multi.app.orange-money.com/app/v1/kapptivate/qrcode/odyssee/?id=codgen1-ba6694c1ee284e4d9a9791142c2017e7&v=1"
+      "Wave": "https://pay.wave.com",
+      "Orange Money": "https://www.orange.ci"
     };
 
-    const panier = {};
-    PRODUITS.forEach((p) => {
-      panier[p.id] = { qte: 0, decoupe: false };
-    });
+    // Identifiants de produits indisponibles à lister ici si besoin (automatiquement barrés et bloqués)
+    const PRODUITS_INDISPONIBLES = new Set([]);
 
-    function fmt(n) {
-      return `${Number(n || 0).toLocaleString("fr-FR")} FCFA`;
+    const quantites = {};
+    const decoupes = {};
+    for (const p of PRODUITS) {
+      quantites[p.id] = 0;
+      decoupes[p.id] = false;
     }
 
-    function afficherCatalogue() {
-      const grille = document.getElementById("grille-catalogue");
-      grille.innerHTML = PRODUITS.map((p) => {
-        const st = panier[p.id];
-        const indispo = !p.disponible;
-        return `
-          <div class="carte-produit ${indispo ? "indisponible" : ""}">
-            <div class="carte-produit-haut">
-              <div class="cadre-photo-produit">
-                <img src="${p.photo}" alt="${p.nom}" onerror="this.closest('.cadre-photo-produit').style.display='none'" />
-              </div>
-              <div class="carte-produit-infos">
-                <div class="carte-produit-titre">
-                  ${p.nom}
-                  ${indispo ? '<span class="badge-indisponible">Indisponible</span>' : ""}
-                </div>
-                <div class="carte-produit-sous-titre">${p.detail}</div>
-                <div class="carte-produit-prix">${fmt(p.prix)}</div>
-              </div>
-            </div>
+    const listeEl = document.getElementById("catalogue-liste");
+    const formEl = document.getElementById("formulaire-commande");
+    const zoneEl = document.getElementById("zone-livraison");
+    const modeEl = document.getElementById("mode-paiement");
+    const btnValider = document.getElementById("btn-valider");
+    const msgEl = document.getElementById("message-retour");
+    const paiementBox = document.getElementById("paiement-box");
+    const paiementTexte = document.getElementById("paiement-texte");
+    const lienPaiement = document.getElementById("lien-paiement");
 
-            <label class="option-decoupe-bandeau">
-              <input type="checkbox" ${st.decoupe ? "checked" : ""} ${indispo ? "disabled" : ""} onchange="changerDecoupe('${p.id}', this.checked)" />
-              <span>Découpe (+200 FCFA / unité)</span>
-            </label>
-
-            <div class="compteur-quantite">
-              <button type="button" class="btn-qte" ${indispo ? "disabled" : ""} onclick="changerQte('${p.id}', -1)">−</button>
-              <span class="valeur-qte" id="qte-${p.id}">${st.qte}</span>
-              <button type="button" class="btn-qte" ${indispo ? "disabled" : ""} onclick="changerQte('${p.id}', 1)">+</button>
-            </div>
-          </div>
-        `;
-      }).join("");
+    function formaterFcfa(montant) {
+      return `${Number(montant || 0).toLocaleString("fr-FR")} FCFA`;
     }
 
-    function changerQte(id, delta) {
-      const prod = PRODUITS.find((p) => p.id === id);
-      if (!prod || !prod.disponible) return;
-      panier[id].qte = Math.max(0, panier[id].qte + delta);
-      document.getElementById(`qte-${id}`).textContent = panier[id].qte;
-      mettreAJourRecap();
-    }
-
-    function changerDecoupe(id, val) {
-      panier[id].decoupe = Boolean(val);
-      mettreAJourRecap();
-    }
-
-    function calculerPanier() {
-      let sousTotal = 0;
-      let totalDecoupe = 0;
-      const items = [];
-      const indisponibles = PRODUITS.filter((p) => !p.disponible).map((p) => p.id);
+    function calculerTotaux() {
+      let montantCommande = 0;
+      let avecDecoupe = false;
 
       for (const p of PRODUITS) {
-        const { qte, decoupe } = panier[p.id];
-        if (p.disponible && qte > 0) {
-          sousTotal += p.prix * qte;
-          if (decoupe) totalDecoupe += 200 * qte;
-          for (let i = 0; i < qte; i++) items.push(p.id);
+        if (PRODUITS_INDISPONIBLES.has(p.id)) continue;
+        const qte = quantites[p.id] || 0;
+        if (qte > 0) {
+          const prixUnitaire = p.prix + (decoupes[p.id] ? 200 : 0);
+          montantCommande += prixUnitaire * qte;
+          if (decoupes[p.id]) avecDecoupe = true;
         }
       }
 
-      const montantCommande = sousTotal + totalDecoupe;
-      const zone = document.getElementById("zone-livraison").value;
-      const modePaiement = document.getElementById("mode-paiement").value;
+      const mode = modeEl.value;
+      const estMobileMoney = mode === "Wave" || mode === "Orange Money";
+      const remisePrecommande = estMobileMoney ? Math.round(montantCommande * 0.03) : 0;
+      const apresRemise = montantCommande - remisePrecommande;
 
-      const remisePrecommande = ["Wave", "Orange Money"].includes(modePaiement)
-        ? Math.round(montantCommande * 0.03)
-        : 0;
-      const montantApresRemise = montantCommande - remisePrecommande;
-
-      const fraisBase = TARIFS_ZONES[zone] ?? 2000;
+      const fraisBase = TARIFS_ZONES[zoneEl.value] || 0;
       const remiseLivraison = montantCommande > 10000 ? Math.round(fraisBase * 0.10) : 0;
       const fraisLivraisonNet = fraisBase - remiseLivraison;
+      const totalGeneral = apresRemise + fraisLivraisonNet;
 
-      const totalGeneral = items.length > 0 ? montantApresRemise + fraisLivraisonNet : 0;
+      document.getElementById("recap-produits").textContent = formaterFcfa(montantCommande);
+      document.getElementById("recap-remise-mm").textContent =
+        remisePrecommande > 0 ? `- ${formaterFcfa(remisePrecommande)}` : "0 FCFA";
+      document.getElementById("ligne-remise-mm").style.display = estMobileMoney ? "flex" : "none";
+      document.getElementById("recap-livraison").textContent = formaterFcfa(fraisLivraisonNet);
+      document.getElementById("recap-total").textContent = formaterFcfa(totalGeneral);
 
       return {
-        items,
-        indisponibles,
-        avecDecoupe: totalDecoupe > 0,
-        zone,
-        modePaiement,
         montantCommande,
+        avecDecoupe,
         remisePrecommande,
+        fraisLivraisonBase: fraisBase,
+        remiseLivraison,
         fraisLivraisonNet,
         totalGeneral
       };
     }
 
-    function mettreAJourRecap() {
-      const c = calculerPanier();
-      document.getElementById("recap-produits").textContent = fmt(c.montantCommande);
-      document.getElementById("recap-remise-mm").textContent = c.remisePrecommande > 0 ? `- ${fmt(c.remisePrecommande)}` : "0 FCFA";
-      document.getElementById("recap-livraison").textContent = fmt(c.fraisLivraisonNet);
-      document.getElementById("recap-total").textContent = fmt(c.totalGeneral);
+    function rendreCatalogue() {
+      listeEl.innerHTML = "";
+      for (const p of PRODUITS) {
+        const estIndispo = PRODUITS_INDISPONIBLES.has(p.id);
+        if (estIndispo) {
+          quantites[p.id] = 0;
+          decoupes[p.id] = false;
+        }
+
+        const ligne = document.createElement("div");
+        ligne.className = `produit-ligne${estIndispo ? " indisponible" : ""}`;
+
+        const haut = document.createElement("div");
+        haut.className = "produit-haut";
+
+        const nomSpan = document.createElement("span");
+        nomSpan.className = "produit-nom";
+        nomSpan.textContent = p.nom;
+
+        const prixSpan = document.createElement("span");
+        prixSpan.className = "produit-prix";
+        prixSpan.textContent = formaterFcfa(p.prix);
+
+        haut.appendChild(nomSpan);
+        if (estIndispo) {
+          const badge = document.createElement("span");
+          badge.className = "badge-rupture";
+          badge.textContent = "Indisponible";
+          haut.appendChild(badge);
+        }
+        haut.appendChild(prixSpan);
+
+        const bas = document.createElement("div");
+        bas.className = "produit-bas";
+
+        const decoupeLabel = document.createElement("label");
+        decoupeLabel.className = "decoupe-label";
+        const chkDecoupe = document.createElement("input");
+        chkDecoupe.type = "checkbox";
+        chkDecoupe.checked = Boolean(decoupes[p.id]);
+        chkDecoupe.disabled = estIndispo;
+        chkDecoupe.addEventListener("change", () => {
+          decoupes[p.id] = chkDecoupe.checked;
+          calculerTotaux();
+        });
+        decoupeLabel.appendChild(chkDecoupe);
+        decoupeLabel.appendChild(document.createTextNode(" Découpe (+200 FCFA)"));
+
+        const qteBox = document.createElement("div");
+        qteBox.className = "qte-controle";
+
+        const btnMoins = document.createElement("button");
+        btnMoins.type = "button";
+        btnMoins.className = "btn-qte";
+        btnMoins.textContent = "−";
+        btnMoins.disabled = estIndispo || quantites[p.id] <= 0;
+
+        const qteVal = document.createElement("span");
+        qteVal.className = "qte-val";
+        qteVal.textContent = String(quantites[p.id]);
+
+        const btnPlus = document.createElement("button");
+        btnPlus.type = "button";
+        btnPlus.className = "btn-qte";
+        btnPlus.textContent = "+";
+        btnPlus.disabled = estIndispo;
+
+        btnMoins.addEventListener("click", () => {
+          if (quantites[p.id] > 0) {
+            quantites[p.id] -= 1;
+            qteVal.textContent = String(quantites[p.id]);
+            btnMoins.disabled = quantites[p.id] <= 0;
+            calculerTotaux();
+          }
+        });
+
+        btnPlus.addEventListener("click", () => {
+          quantites[p.id] += 1;
+          qteVal.textContent = String(quantites[p.id]);
+          btnMoins.disabled = quantites[p.id] <= 0;
+          calculerTotaux();
+        });
+
+        qteBox.appendChild(btnMoins);
+        qteBox.appendChild(qteVal);
+        qteBox.appendChild(btnPlus);
+
+        bas.appendChild(decoupeLabel);
+        bas.appendChild(qteBox);
+
+        ligne.appendChild(haut);
+        ligne.appendChild(bas);
+        listeEl.appendChild(ligne);
+      }
+
+      calculerTotaux();
     }
 
-    document.getElementById("zone-livraison").addEventListener("change", mettreAJourRecap);
-    document.getElementById("mode-paiement").addEventListener("change", mettreAJourRecap);
+    zoneEl.addEventListener("change", calculerTotaux);
+    modeEl.addEventListener("change", calculerTotaux);
 
-    document.getElementById("form-commande").addEventListener("submit", async (e) => {
+    formEl.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const c = calculerPanier();
-      const msg = document.getElementById("message-statut");
-      const btn = document.getElementById("btn-valider");
+      msgEl.className = "";
+      msgEl.textContent = "";
+      paiementBox.style.display = "none";
 
-      const clientNom = document.getElementById("client-nom").value.trim() || "Client";
+      const items = [];
+      for (const p of PRODUITS) {
+        if (PRODUITS_INDISPONIBLES.has(p.id)) continue;
+        const qte = quantites[p.id] || 0;
+        for (let i = 0; i < qte; i += 1) {
+          items.push(p.id);
+        }
+      }
+
+      if (items.length === 0) {
+        msgEl.className = "msg-erreur";
+        msgEl.textContent = "Veuillez sélectionner au moins un produit disponible.";
+        return;
+      }
+
       const telPrincipal = document.getElementById("tel-principal").value.replace(/\D+/g, "").trim();
-      const telSecondaireRaw = document.getElementById("tel-secondaire").value.replace(/\D+/g, "").trim();
-      const telSecondaire = telSecondaireRaw.length > 0 ? telSecondaireRaw : null;
+      const telSecondaire = document.getElementById("tel-secondaire").value.replace(/\D+/g, "").trim();
       const adresse = document.getElementById("adresse-livraison").value.trim();
+      const clientNom = document.getElementById("client-nom").value.trim() || "Client";
+      const zone = zoneEl.value;
+      const modePaiement = modeEl.value;
+      const totaux = calculerTotaux();
 
-      if (c.items.length === 0) {
-        msg.textContent = "Ajoutez au moins un produit disponible avec le bouton +.";
+      if (telPrincipal.length < 8) {
+        msgEl.className = "msg-erreur";
+        msgEl.textContent = "Le numéro mobile principal est obligatoire.";
         return;
       }
-      if (telPrincipal.length < 10) {
-        msg.textContent = "Le numéro mobile principal est obligatoire pour la livraison.";
-        return;
-      }
+
       if (!adresse) {
-        msg.textContent = "Veuillez indiquer votre adresse exacte de livraison.";
+        msgEl.className = "msg-erreur";
+        msgEl.textContent = "L'adresse exacte de livraison est obligatoire.";
         return;
       }
 
-      const lienPaiement = LIENS_PAIEMENT[c.modePaiement] || null;
-      let fenetrePaiement = null;
-      if (lienPaiement) {
-        fenetrePaiement = window.open("", "_blank");
-      }
+      const payload = {
+        client_nom: clientNom,
+        tel_principal: telPrincipal,
+        tel_secondaire: telSecondaire || null,
+        items,
+        decoupes,
+        avecDecoupe: totaux.avecDecoupe,
+        zone,
+        adresse,
+        modePaiement,
+        indisponibles: Array.from(PRODUITS_INDISPONIBLES)
+      };
 
-      btn.disabled = true;
-      msg.textContent = "Enregistrement de la commande...";
+      btnValider.disabled = true;
+      msgEl.textContent = "Enregistrement de la commande en cours...";
 
       try {
         const res = await fetch("/.netlify/functions/creer-commande", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            client_nom: clientNom,
-            tel_principal: telPrincipal,
-            tel_secondaire: telSecondaire,
-            items: c.items,
-            indisponibles: c.indisponibles,
-            avecDecoupe: c.avecDecoupe,
-            zone: c.zone,
-            adresse,
-            modePaiement: c.modePaiement
-          })
-        });
-
-        const data = await res.json();
-        if (!res.ok || !data.ok) {
-          if (fenetrePaiement) fenetrePaiement.close();
-          msg.textContent = data.error || "Erreur lors de l'enregistrement.";
-          btn.disabled = false;
-          return;
-        }
-
-        const cmd = data.commande;
-        msg.textContent = `Commande #${cmd.id} enregistrée — Total net : ${fmt(cmd.total_general)}.`;
-
-        if (fenetrePaiement && lienPaiement) {
-          fenetrePaiement.location.href = lienPaiement;
-        } else if (lienPaiement) {
-          window.open(lienPaiement, "_blank", "noopener,noreferrer");
-        }
-      } catch (err) {
-        if (fenetrePaiement) fenetrePaiement.close();
-        msg.textContent = "Erreur réseau, veuillez réessayer.";
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    afficherCatalogue();
-    mettreAJourRecap();
-  </script>
-</body>
-</html>
+ 
