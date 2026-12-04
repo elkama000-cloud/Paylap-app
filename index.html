@@ -434,13 +434,12 @@
 
   <script>
     const PRODUITS = [
-      { id: "entier-1-5kg", nom: "Lapin entier 1,5 kg", prix: 7000 },
-      { id: "entier-1-8kg", nom: "Lapin entier 1,8 kg", prix: 8000 },
-      { id: "entier-2-5kg-depouille", nom: "Lapin entier 2,5 kg dépouillé", prix: 10000 },
-      { id: "entier-2-5kg-fume", nom: "Lapin entier 2,5 kg fumé", prix: 10000 },
-      { id: "demi-1-8kg", nom: "Demi-lapin 1,8 kg", prix: 4500 },
-      { id: "demi-2-5kg-fume", nom: "Demi-lapin 2,5 kg fumé", prix: 5000 },
-      { id: "cuisses-4", nom: "4 cuisses de lapin", prix: 4500 }
+      { id: "2-5kg-dore", nom: "2,5 kg doré", prix: 10000 },
+      { id: "2-5kg-pele", nom: "2,5 kg pelé", prix: 10000 },
+      { id: "1-8kg-pele", nom: "1,8 kg pelé", prix: 8000 },
+      { id: "1-5kg-pele", nom: "1,5 kg pelé", prix: 7000 },
+      { id: "demi-lapin-pele", nom: "1/2 lapin pelé", prix: 4500 },
+      { id: "4-cuisses-pele", nom: "4 Cuisses de lapin pelé", prix: 4500 }
     ];
 
     const TARIFS_ZONES = {
@@ -685,4 +684,9 @@
         const res = await fetch("/.netlify/functions/creer-commande", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
- 
+          body: JSON.stringify(payload)
+        });
+
+        const texteBrut = await res.text();
+        let data = null;
+        try {
